@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, Trash2 } from "lucide-react";
-import { Botao, Cartao, Etiqueta, Pagina, Rotulo, Vazio } from "@/components/ui";
+import { Botao, Cartao, Etiqueta, linhasRotuladas, Pagina, Rotulo, Vazio } from "@/components/ui";
 import { estaParado } from "@/dados/regras";
 import { totalOrcamento, useDados } from "@/dados/store";
 import { ETAPAS, type Canal, type Etapa } from "@/dados/tipos";
@@ -24,7 +24,7 @@ export function OrcamentoDetalhe() {
           <Cartao className="overflow-hidden">
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Itens do orçamento"><table className="tabela">
               <thead><tr><th>Item</th><th>Qtd.</th><th>Valor</th><th>Subtotal</th></tr></thead>
-              <tbody>{o.itens.map((i) => <tr key={i.id}><td>{i.descricao}</td><td>{i.quantidade}</td><td>{brl(i.valor)}</td><td className="font-semibold text-marinho">{brl(i.quantidade * i.valor)}</td></tr>)}</tbody>
+              <tbody>{linhasRotuladas(["Item", "Qtd.", "Valor", "Subtotal"], o.itens.map((i) => <tr key={i.id}><td>{i.descricao}</td><td>{i.quantidade}</td><td>{brl(i.valor)}</td><td className="font-semibold text-marinho">{brl(i.quantidade * i.valor)}</td></tr>))}</tbody>
             </table></div>
             <div className="flex flex-wrap items-end justify-between gap-3 border-t border-borda bg-gelo p-4">
               <div><p className="text-[12px] text-legenda">Condição de pagamento</p><p className="font-medium text-marinho">{o.condicao}</p></div>

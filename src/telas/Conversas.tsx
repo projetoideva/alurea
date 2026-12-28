@@ -26,8 +26,8 @@ export function Conversas() {
 
   return (
     <Pagina titulo="Conversas" apoio="Mensagens dos pacientes em um só lugar">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:h-[calc(100dvh-170px)] lg:min-h-[480px] lg:grid-cols-[270px_minmax(0,1fr)_240px]">
-        <Cartao className={`${visivel("lista")} min-h-0 flex-col lg:flex`}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:h-[calc(100dvh-240px)] md:min-h-[400px] menu:h-[calc(100dvh-180px)] md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[270px_minmax(0,1fr)_240px]">
+        <Cartao className={`${visivel("lista")} min-h-0 min-w-0 flex-col md:flex`}>
           <div className="space-y-2 border-b border-borda p-3">
             <input className="campo" type="search" placeholder="Buscar paciente" aria-label="Buscar paciente" value={busca} onChange={(e) => setBusca(e.target.value)} />
             <Abas abas={FILTROS} ativa={filtro} aoMudar={setFiltro} rotulo="Filtrar por status" />
@@ -45,10 +45,10 @@ export function Conversas() {
           {!lista.length && <Vazio titulo="Nenhuma conversa" texto="Mude a busca ou o filtro para ver outras conversas." />}
         </Cartao>
 
-        <Cartao className={`${visivel("conversa")} min-h-[420px] flex-col lg:flex`}>
+        <Cartao className={`${visivel("conversa")} h-[calc(100dvh-245px)] min-h-[340px] min-w-0 flex-col md:h-auto md:min-h-0 ${area === "paciente" ? "" : "md:flex"} lg:flex`}>
           {atual && paciente ? <>
             <header className="flex flex-wrap items-center gap-2 border-b border-borda p-3">
-              <button type="button" aria-label="Voltar para a lista" onClick={() => setArea("lista")} className="p-1 lg:hidden"><ArrowLeft size={18} /></button>
+              <button type="button" aria-label="Voltar para a lista" onClick={() => setArea("lista")} className="p-2 md:hidden"><ArrowLeft size={18} /></button>
               <div className="mr-auto"><h2 className="text-[14px] font-semibold">{paciente.nome}</h2><p className="text-[12px] text-legenda">{atual.canal}</p></div>
               <Botao className="lg:hidden" onClick={() => setArea("paciente")}>Dados</Botao>
               <Botao onClick={() => atualizar("conversas", atual.id, { status: atual.status === "resolvida" ? "aberta" : "resolvida" })}>{atual.status === "resolvida" ? "Reabrir" : "Marcar como resolvida"}</Botao>

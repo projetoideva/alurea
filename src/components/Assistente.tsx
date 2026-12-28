@@ -85,7 +85,7 @@ export function Assistente() {
 
   if (!aberto) return (
     <button type="button" aria-label="Abrir o assistente" onClick={() => setAberto(true)}
-      className="fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-marca text-white shadow-[0_10px_26px_rgba(10,165,232,0.42)]"><Sparkles size={24} /></button>
+      className="fixed bottom-4 right-4 z-30 flex h-12 w-12 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-marca text-white shadow-[0_10px_26px_rgba(10,165,232,0.42)]"><Sparkles size={24} /></button>
   );
   const redondo = "flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-borda bg-gelo";
   return (
@@ -124,7 +124,7 @@ export function Assistente() {
       <form className="border-t border-borda p-3" onSubmit={(e: FormEvent) => { e.preventDefault(); enviar(texto); }}>
         <div className="flex items-center gap-2">
           <button type="button" aria-label="Anexar arquivo" onClick={() => avisar(SEM_CONEXAO)} className={redondo}><Plus size={17} /></button>
-          <input ref={campo} value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Pedido ao assistente" placeholder="Peça qualquer coisa" className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[12.5px] text-marinho placeholder:text-legenda" />
+          <input ref={campo} value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Pedido ao assistente" placeholder="Peça qualquer coisa" className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[16px] sm:text-[12.5px] text-marinho placeholder:text-legenda" />
           <button type="button" aria-label="Gravar áudio" onClick={() => avisar(SEM_CONEXAO)} className={redondo}><Mic size={16} /></button>
           <button type="submit" aria-label="Enviar" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-marca text-white"><ArrowUp size={17} /></button>
         </div>
