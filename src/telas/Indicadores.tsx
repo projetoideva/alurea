@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Abas, Cartao, Grade, Indicador, Pagina } from "@/components/ui";
+import { Abas, Cartao, Grade, Indicador, Indicadores as LinhaIndicadores, Pagina } from "@/components/ui";
 import { useDados } from "@/dados/store";
 import { ORIGENS, type MesIndicador } from "@/dados/tipos";
 import { brl, num, pct } from "@/lib/formato";
@@ -28,12 +28,12 @@ export function Indicadores() {
 
   return (
     <Pagina titulo="Indicadores" apoio="Como a clínica evoluiu no período" acoes={<Abas abas={PERIODOS} ativa={periodo} aoMudar={setPeriodo} rotulo="Período" />}>
-      <Grade>
+      <LinhaIndicadores>
         {cartao("Receita", (l) => soma(l, "receita"), brl)}
         {cartao("Novos leads", (l) => soma(l, "leads"), num)}
         {cartao("Fechamentos", (l) => soma(l, "fechados"), num)}
         {cartao("Leads que fecharam", (l) => soma(l, "fechados") / soma(l, "leads"), pct)}
-      </Grade>
+      </LinhaIndicadores>
       <Cartao className="mt-4 p-4">
         <h2 className="mb-4 text-[14px] font-semibold">Receita por mês</h2>
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Receita por mês">

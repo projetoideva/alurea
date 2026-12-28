@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useRef, type ButtonHTMLAttributes, type ReactElement, type ReactNode } from "react";
 import { X } from "lucide-react";
 
 export function Pagina({ titulo, apoio, acoes, exemplo = true, children }: {
@@ -30,12 +30,17 @@ export const Grade = ({ min = 240, className = "", children }: { min?: number; c
   <div className={`grid gap-4 ${className}`} style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))` }}>{children}</div>
 );
 
+/** Indicadores: dois por linha no celular, todos na mesma linha em tela larga. */
+export const Indicadores = ({ className = "", children }: { className?: string; children: ReactNode }) => (
+  <div className={`grid grid-cols-1 gap-3 min-[350px]:grid-cols-2 min-[350px]:[&>*:last-child:nth-child(odd)]:col-span-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-4 lg:[&>*:last-child:nth-child(odd)]:col-span-1 ${className}`}>{children}</div>
+);
+
 export function Indicador({ nome, valor, apoio, tom }: { nome: string; valor: string; apoio?: string; tom?: "verde" | "ambar" }) {
   const cor = tom === "verde" ? "text-verde" : tom === "ambar" ? "text-ambar-texto" : "text-legenda";
   return (
-    <Cartao className="p-4">
+    <Cartao className="min-w-0 p-3 sm:p-4">
       <p className="text-[12px] font-medium text-legenda">{nome}</p>
-      <p className="mt-1 text-[22px] font-bold leading-tight tracking-tight text-marinho">{valor}</p>
+      <p className="mt-1 text-[17px] font-bold sm:text-[22px] leading-tight tracking-tight text-marinho">{valor}</p>
       {apoio && <p className={`mt-1 text-[12px] ${cor}`}>{apoio}</p>}
     </Cartao>
   );
@@ -66,12 +71,20 @@ export const Etiqueta = ({ tom = "neutro", children }: { tom?: Tom; children: Re
   <span className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${tons[tom]}`}>{children}</span>
 );
 
+type Celula = ReactElement<{ children?: ReactNode; colSpan?: number; "data-rotulo"?: string }>;
+/** Marca cada célula com o nome da coluna, usado quando a linha vira cartão no celular. */
+export const linhasRotuladas = (colunas: string[], linhas: ReactNode) =>
+  Children.map(linhas, (tr) => !isValidElement(tr) ? tr : cloneElement(tr as Celula, {
+    children: Children.map((tr as Celula).props.children, (td, i) =>
+      !isValidElement(td) || (td as Celula).props.colSpan ? td : cloneElement(td as Celula, { "data-rotulo": colunas[i] })),
+  }));
+
 export const Tabela = ({ rotulo, colunas, children }: { rotulo: string; colunas: string[]; children: ReactNode }) => (
   <Cartao className="overflow-hidden">
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={rotulo}>
       <table className="tabela">
         <thead><tr>{colunas.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-        <tbody>{children}</tbody>
+        <tbody>{linhasRotuladas(colunas, children)}</tbody>
       </table>
     </div>
   </Cartao>
@@ -86,7 +99,7 @@ export const Vazio = ({ titulo, texto }: { titulo: string; texto: string }) => (
 
 export function Abas<T extends string>({ abas, ativa, aoMudar, rotulo }: { abas: readonly T[]; ativa: T; aoMudar: (a: T) => void; rotulo: string }) {
   return (
-    <div role="group" aria-label={rotulo} className="flex max-w-full gap-1 overflow-x-auto rounded-controle border border-borda bg-white p-1">
+    <div role="group" aria-label={rotulo} className="flex max-w-full flex-wrap gap-1 rounded-controle border border-borda bg-white p-1">
       {abas.map((a) => (
         <button key={a} type="button" aria-pressed={a === ativa} onClick={() => aoMudar(a)}
           className={`whitespace-nowrap rounded-md px-3 py-1.5 text-[12.5px] ${a === ativa ? "bg-[#EAF3FC] font-semibold text-azul-profundo" : "font-medium text-legenda hover:text-marinho"}`}>

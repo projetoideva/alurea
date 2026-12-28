@@ -28,7 +28,7 @@ export function Pacientes() {
       <input ref={arquivo} type="file" accept=".csv,text/csv" className="hidden" aria-label="Arquivo CSV" onChange={(e) => { const f = e.target.files?.[0]; if (f) void importar(f); e.target.value = ""; }} />
       <Botao variante="primario" onClick={() => arquivo.current?.click()}><Upload size={16} />Importar CSV</Botao></>}>
       <div className="mb-4 flex flex-wrap gap-2">
-        <input className="campo max-w-xs" type="search" aria-label="Buscar por nome ou telefone" placeholder="Buscar por nome ou telefone" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <input className="campo sm:max-w-xs" type="search" aria-label="Buscar por nome ou telefone" placeholder="Buscar por nome ou telefone" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <select className="campo !w-auto" aria-label="Filtrar por origem" value={origem} onChange={(e) => setOrigem(e.target.value)}><option value="">Todas as origens</option>{ORIGENS.map((o) => <option key={o}>{o}</option>)}</select>
       </div>
       <Tabela rotulo="Pacientes" colunas={["Nome", "Telefone", "Origem", "Última visita", "Consentimento"]}>

@@ -3,7 +3,7 @@ import type { Config } from "tailwindcss";
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
-    screens: { sm: "640px", menu: "880px", lg: "1100px", xl: "1320px" },
+    screens: { sm: "640px", md: "700px", menu: "880px", lg: "1100px", xl: "1320px" },
     extend: {
       colors: {
         "azul-principal": "#0AA5E8",

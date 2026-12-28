@@ -23,7 +23,7 @@ export function Orcamentos() {
   return (
     <Pagina titulo="Orçamentos" apoio="Valores, etapa e há quanto tempo cada um está parado" acoes={<Botao variante="primario" onClick={() => setNovo(true)}>Novo orçamento</Botao>}>
       <div className="mb-4 flex flex-wrap gap-2">
-        <input className="campo max-w-xs" type="search" aria-label="Buscar orçamento" placeholder="Buscar paciente ou tratamento" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <input className="campo sm:max-w-xs" type="search" aria-label="Buscar orçamento" placeholder="Buscar paciente ou tratamento" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <select className="campo !w-auto" aria-label="Filtrar por etapa" value={etapa} onChange={(e) => setEtapa(e.target.value)}><option value="">Todas as etapas</option>{ETAPAS.map((e) => <option key={e.id} value={e.id}>{e.nome}</option>)}</select>
       </div>
       <Tabela rotulo="Orçamentos" colunas={["Paciente", "Tratamento", "Etapa", "Valor", "Parado", "Responsável"]}>

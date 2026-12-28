@@ -1,4 +1,4 @@
-import { Botao, Etiqueta, Grade, Indicador, Pagina, Tabela } from "@/components/ui";
+import { Botao, Etiqueta, Indicador, Indicadores, Pagina, Tabela } from "@/components/ui";
 import { useDados } from "@/dados/store";
 import { dataBR, dia, diasDesde } from "@/lib/formato";
 
@@ -9,12 +9,12 @@ export function PosVenda() {
   const fazer = lista.filter((v) => v.proximo_contato <= dia()).length;
   return (
     <Pagina titulo="Pós-venda" apoio="Acompanhamento depois do procedimento">
-      <Grade className="mb-4">
+      <Indicadores className="mb-4">
         <Indicador nome="Em acompanhamento" valor={String(lista.length)} apoio="Pacientes" />
         <Indicador nome="Contatos para hoje" valor={String(fazer)} apoio={fazer ? "Inclui os atrasados" : "Tudo em dia"} tom={fazer ? "ambar" : "verde"} />
         <Indicador nome="Retornos em 15 dias" valor={String(lista.filter((v) => v.retorno_previsto <= dia(15)).length)} />
         <Indicador nome="Satisfação média" valor={notas.length ? (notas.reduce((a, b) => a + b, 0) / notas.length).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " de 5" : "Sem notas"} apoio={`${notas.length} avaliações`} />
-      </Grade>
+      </Indicadores>
       <Tabela rotulo="Pacientes em acompanhamento" colunas={["Paciente", "Procedimento", "Realizado", "Próximo contato", "Retorno", "Satisfação", "Ação"]}>
         {lista.map((v) => { const atraso = diasDesde(v.proximo_contato); return <tr key={v.id}>
           <td className="font-semibold text-marinho">{nomePaciente(v.paciente_id)}</td><td>{v.procedimento}</td><td>{dataBR(v.realizado_em)}</td>

@@ -21,7 +21,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh">
-      <nav aria-label="Menu principal" className="flex w-full flex-col bg-sidebar py-4 menu:fixed menu:inset-y-0 menu:left-0 menu:z-20 menu:w-[226px] menu:py-5">
+      <nav aria-label="Menu principal" className="sticky top-0 z-20 flex max-h-dvh w-full flex-col bg-sidebar py-3 menu:fixed menu:max-h-none menu:inset-y-0 menu:left-0 menu:w-[226px] menu:py-5">
         <div className="flex items-center gap-[9px] px-[18px] menu:pb-5">
           <img src="/logo.png" alt="" className="h-[30px] w-[30px] object-contain" />
           <span className="text-[15.5px] font-bold tracking-[2.6px] text-white">ALUREA</span>
@@ -49,7 +49,7 @@ export function Shell({ children }: { children: ReactNode }) {
                         return (
                           <li key={rota}>
                             <Link para={rota} aria-current={ativo ? "page" : undefined}
-                              className={`flex items-center gap-2.5 rounded-controle px-3 py-2 text-[12.5px] ${ativo ? "bg-[#14263C] font-semibold text-white" : "font-medium text-[#9FB0C7] hover:text-white"}`}>
+                              className={`flex items-center gap-2.5 rounded-controle px-3 py-2.5 text-[13.5px] menu:py-2 menu:text-[12.5px] ${ativo ? "bg-[#14263C] font-semibold text-white" : "font-medium text-[#9FB0C7] hover:text-white"}`}>
                               <Icone size={16} aria-hidden />{nome}
                               {n > 0 && <span className="ml-auto rounded-full bg-azul-principal px-1.5 text-[10px] font-bold leading-4 text-white">{n}</span>}
                             </Link>

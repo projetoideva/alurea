@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Abas, Botao, Cartao, Etiqueta, Grade, Indicador, Pagina, Tabela, Vazio } from "@/components/ui";
+import { Abas, Botao, Cartao, Etiqueta, Indicador, Indicadores, Pagina, Tabela, Vazio } from "@/components/ui";
 import { SEM_CONEXAO } from "@/dados/regras";
 import { useDados } from "@/dados/store";
 import type { Transacao } from "@/dados/tipos";
@@ -26,12 +26,12 @@ export function Financeiro() {
     <Pagina titulo="Financeiro" apoio="Entradas, saídas, cobranças e repasses" acoes={<Etiqueta tom="ambar">Stone não conectada</Etiqueta>}>
       <div className="mb-4 flex"><Abas abas={ABAS} ativa={aba} aoMudar={setAba} rotulo="Seções do financeiro" /></div>
       {aba === "Visão geral" && <>
-        <Grade>
+        <Indicadores>
           <Indicador nome="Recebido" valor={brl(recebido)} apoio="Últimos 30 dias" />
           <Indicador nome="Saídas pagas" valor={brl(gasto)} apoio="Últimos 30 dias" />
           <Indicador nome="Resultado" valor={brl(recebido - gasto)} apoio="Recebido menos saídas" tom={recebido >= gasto ? "verde" : "ambar"} />
           <Indicador nome="Em atraso" valor={brl(soma(vencidas))} apoio={`${vencidas.length} parcelas vencidas`} tom={vencidas.length ? "ambar" : undefined} />
-        </Grade>
+        </Indicadores>
         <Cartao className="mt-4"><h2 className="border-b border-borda p-4 text-[14px] font-semibold">Vence nos próximos sete dias</h2>
           {semana.length ? <ul>{semana.map((x) => <li key={x.id} className="flex flex-wrap items-center justify-between gap-x-4 border-b border-borda px-4 py-3 last:border-0"><span><span className="font-medium text-marinho">{x.descricao}</span><span className="block text-[12px] text-legenda">{dataBR(x.data)}{x.paciente_id && `, ${nomePaciente(x.paciente_id)}`}</span></span><span className="font-semibold text-marinho">{x.tipo === "saida" ? "- " : ""}{brl(x.valor)}</span></li>)}</ul> : <Vazio titulo="Semana tranquila" texto="Nada vence nos próximos sete dias." />}
         </Cartao></>}
